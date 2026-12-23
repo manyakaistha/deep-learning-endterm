@@ -237,7 +237,7 @@ Check the prompt's bias note carefully for each layer. Adding CNN biases here wo
 - Attention avoids that bottleneck by computing a fresh weighted sum $c_t = \sum_j \alpha_{tj} h_j$ from all encoder states at every decoder step $t$.
 - In additive attention, compute $e_{jt} = V_{\text{att}}^\top \tanh(U_{\text{att}} s_{t-1} + W_{\text{att}} h_j)$ with $\tanh$ applied element-wise, then apply softmax to get $\alpha_{tj}$, then form $c_t$.
 - Because $\exp(\cdot)$ is strictly increasing, the highest score $e_{jt}$ always gets the highest weight $\alpha_{tj}$.
-- In batched RNN encoder-decoder training, one batch takes $T_{\text{in}}$ encoder steps and $T_{\text{out}}$ decoder steps, not $B \cdot T_{\text{in}}$ and $B \cdot T_{\text{out}}$.
+- In batched RNN encoder-decoder training, one batch takes $T_{\text{in}}$ encoder steps and $T_{\text{out}}$ decoder steps, not $B \cdot T_{\text{in}}$ and $B \cdot T_{\text{out}}$. (One May 2024 key did multiply by $B$, so check how the question defines a step.)
 - An $H \times W \times C$ convolutional feature map gives $H \times W$ spatial encoder states, each of dimension $C$.
 - In a CNN-GAP-RNN captioning model, GAP has $0$ parameters and sets the RNN hidden size $d_h$ to the number of CNN filters $K$.
 

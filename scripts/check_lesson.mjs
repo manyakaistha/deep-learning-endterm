@@ -5,7 +5,7 @@ if((s.replace(/\\\$/g,'').match(/\$/g)||[]).length%2)e.push('unbalanced $');
 for(const m of s.replace(/\\\$/g,'').matchAll(/\$\$([\s\S]+?)\$\$|\$([^$]+?)\$/g)){try{katex.renderToString(m[1]??m[2],{throwOnError:true,strict:false})}catch(x){e.push('KaTeX: '+x.message.slice(0,150))}}
 const p=[...s.matchAll(/\{\{pyq:(\w+)\}\}/g)].map(m=>m[1]); if(new Set(p).size!==p.length)e.push('repeated pyq'); const fam=new Map();
 for(const i of p){const q=Q[i];if(!q){e.push('unknown question '+i);continue}if(q.p===B.held)e.push('held-out paper, do not embed '+i);if(q.flag)e.push('disputed key, do not embed '+i);if(fam.has(q.fam))e.push(`same family twice: ${q.fam}`);fam.set(q.fam,1)}
-if(id!=='foundations'&&(p.length<5||p.length>9))e.push(p.length+' pyq embeds, want 5 to 9');
+const least={foundations:0,perceptron:4,seq2seq:4}[id]??5; /* these two have only 4 question patterns that can be shown */ if(p.length<least||p.length>9)e.push(p.length+' pyq embeds, want '+least+' to 9');
 for(const m of s.matchAll(/^(.*)\{\{(\w+):(\w+)\}\}(.*)$/gm)){if(m[1].trim()||m[4].trim())e.push('embed must be alone on its line: '+m[0].slice(0,80));if(m[2]==='widget'&&!['softmax','conv','activation','optimizer','skipgram','attention','recurrent','transformer'].includes(m[3]))e.push('unknown widget '+m[3])}
 const o=(s.match(/^:::(key|trap|pre|note)/gm)||[]).length,c=(s.match(/^:::\s*$/gm)||[]).length;if(o!==c)e.push(`boxes: ${o} opened, ${c} closed`);
 for(const b of s.matchAll(/^:::(?:key|trap|pre|note).*\n([\s\S]*?)^:::\s*$/gm))if(b[1].includes('{{'))e.push('embed inside a box');
