@@ -1,0 +1,372 @@
+{
+ "6406531425476": {
+  "alt": {
+   "lo": 1.97,
+   "hi": 2.01
+  },
+  "note": "The official answer key gives 3.95 to 4.03. Working from the numbers printed in the question, the first row adds up to 1.99, as shown below. Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "6406531859449": {
+  "alt": {
+   "lo": 1.75,
+   "hi": 1.77
+  },
+  "note": "The official answer key gives 1.84 to 1.92. The vectors printed in the question give 1.76, as shown below. Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "6406531859450": {
+  "alt": {
+   "lo": 0.28,
+   "hi": 0.3
+  },
+  "note": "The official answer key gives 0.39 to 0.47. The vectors printed in the question give 0.29, as shown below. Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "6406531859451": {
+  "alt": {
+   "lo": 2.71,
+   "hi": 2.75
+  },
+  "note": "The official answer key gives 1.68 to 1.76. The vectors printed in the question give 2.73, as shown below. Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "640653904159": {
+  "alt": {
+   "lo": 144,
+   "hi": 144
+  },
+  "note": "The official answer key gives 176, which is 80 + 96. That counts an output matrix (12 × 8) and leaves out the hidden-to-hidden matrix (8 × 8). The September 2024 paper asks the same question and its key uses the count shown below, so learn the method that gives 144. Both answers are accepted here."
+ },
+ "640653904163": {
+  "alt": {
+   "lo": 11520,
+   "hi": 11520
+  },
+  "note": "The official answer key gives 3680. The standard count gives 11520, as shown below, and the September 2024 paper’s key follows the standard count. Both answers are accepted here."
+ },
+ "640653904157": {
+  "alt": {
+   "L": [
+    "C"
+   ]
+  },
+  "note": "The official answer key says A, which counts every token in the batch (64 × 12 and 64 × 18). Because the 64 sequences are processed together, the number of time steps is 12 and 18, which is option C. Both answers are accepted here."
+ },
+ "640653904160": {
+  "alt": {
+   "L": [
+    "D"
+   ]
+  },
+  "note": "The exact answer is [1.0, 1.4, 1.0], and it is not among the options. The official answer key says B, while D is the closest option. Both are accepted here. Use the September 2024 version of this question for practice."
+ },
+ "640653904154": {
+  "alt": {
+   "lo": 62,
+   "hi": 62
+  },
+  "note": "The official answer key gives 113. Counting the matrices in the printed equations gives 62, as shown below. Both answers are accepted here."
+ },
+ "640653904156": {
+  "alt": {
+   "L": [
+    "C"
+   ]
+  },
+  "note": "The official answer key says 3 × 4. With the printed equation (V times a column vector), V must be 4 × 3, as shown below. Both answers are accepted here."
+ },
+ "6406532135775": {
+  "alt": {
+   "L": [
+    "A",
+    "C"
+   ]
+  },
+  "note": "The official answer key says only D. With every weight at zero, no gradient reaches the first layer on the first update, so W⁽¹⁾ stays at zero and options A and C are true, as shown below. Both answers are accepted here."
+ },
+ "6406532135786": {
+  "alt": {
+   "L": [
+    "A",
+    "B",
+    "C",
+    "E"
+   ]
+  },
+  "note": "The official answer key says B, C and E. Option A (high dimensional representation) is also something SVD fixes, as shown below. Both answers are accepted here."
+ },
+ "640653904145": {
+  "alt": {
+   "L": [
+    "A"
+   ]
+  },
+  "note": "The official answer key says C. Option A is also a true statement, and a single-answer question should not have two. Both are accepted here.",
+  "sol": "**Idea.** Unsupervised pretraining trains the layers on data without labels first. The network then starts supervised training from useful weights instead of random ones.\n\n**Steps.**\n1. Drop B: pretraining does not create synthetic data.\n2. Drop D: supervised fine-tuning is still needed, so nothing is skipped.\n3. C says the layers learn a hierarchy of features that is then fine-tuned with labels, which helps generalisation. This is the official answer.\n4. A says the patterns learned from unlabelled data initialise the weights and reduce overfitting. This is true as well.\n\n**Watch out.** The key phrase to remember is *learn representations first, then fine-tune with labels*.",
+  "w8": {
+   "A": "Also true: it describes the better starting weights and the lower risk of overfitting.",
+   "B": "Wrong. Making synthetic data is data augmentation, not pretraining.",
+   "C": "The official answer. Features are learned layer by layer, then fine-tuned.",
+   "D": "Wrong. Supervised training is still needed afterwards."
+  }
+ },
+ "6406531045511": {
+  "note": "The question does not say whether the filters have a bias. The official answer key takes them as having none, like Model A. With one bias per filter, Model B would have 505 parameters.",
+  "sol": "**Idea.** A filter as large as the whole image touches every pixel once, so it has the same number of weights as one fully connected neuron.\n\n**Steps.**\n1. Model A, no bias: $p_A = 100 \\times 5 = 500$.\n2. Model B: each filter has $10 \\times 10 \\times 1 = 100$ weights, and there are 5 filters, so $p_B = 5 \\times 100 = 500$.\n3. So $p_A = p_B$.\n\n**Watch out.** This compares weights only. If you add one bias per filter, Model B has $505$. The official answer leaves the bias out of both models.",
+  "w8": {
+   "A": "Wrong. Both models have 500 weights.",
+   "B": "Correct. 100 × 5 = 500 weights in each model.",
+   "C": "This would be right only if each filter also had a bias (505 parameters).",
+   "D": "Wrong. Option B describes the result."
+  }
+ },
+ "6406531425482": {
+  "answer": {
+   "lo": 0.62,
+   "hi": 0.72
+  },
+  "note": "The key for this paper prints the range as “0.62 to 72”, which is a typing slip. The afternoon paper has the same question with the range 0.62 to 0.72, so that range is used here."
+ },
+ "6406531425492": {
+  "drop": true
+ },
+ "640653820792": {
+  "alt": {
+   "lo": 1640544,
+   "hi": 1640544
+  },
+  "note": "The official answer key gives 28256. Counting every layer in the question gives 1640544, as shown below. Both answers are accepted here."
+ },
+ "640653820801": {
+  "alt": {
+   "L": [
+    "A",
+    "B",
+    "C",
+    "E"
+   ]
+  },
+  "note": "The official answer key says A, B, D and E. Clipping caps gradients that are too large, so it helps with exploding gradients and not vanishing ones, while ReLU does help with vanishing gradients. That gives A, B, C and E. Both answers are accepted here."
+ },
+ "640653614062": {
+  "alt": {
+   "L": [
+    "A",
+    "B",
+    "D"
+   ]
+  },
+  "note": "The official answer key also includes C. In the course, adding noise to the targets counts as regularisation, and the key seems to read option C that way. As worded (noise on the prediction) it is doubtful. Both answers are accepted here."
+ },
+ "640653614054": {
+  "alt": {
+   "lo": 0.136,
+   "hi": 0.138
+  },
+  "note": "The official answer key gives 0.024 to 0.029. That is the gradient for w (0.0273). The question asks for the gradient of b, which is 0.137, as shown below. Both answers are accepted here."
+ },
+ "640653614070": {
+  "alt": {
+   "lo": 0.015,
+   "hi": 0.025
+  },
+  "note": "The official answer key gives 0.12 to 0.26. Working from the printed matrices gives 0.02, as shown below. Both answers are accepted here."
+ },
+ "640653821469": {
+  "note": "The official answer key says 4, which counts only the hidden sigmoid neurons. Adding the output neuron that cuts the tower off gives 5, as shown below. Both answers are accepted here.",
+  "alt": {
+   "lo": 5,
+   "hi": 5
+  }
+ },
+ "640653821476": {
+  "note": "The official answer key gives 41612. Counting every layer in the question gives 2206560, as shown below. Both answers are accepted here.",
+  "alt": {
+   "lo": 2206560,
+   "hi": 2206560
+  }
+ },
+ "640653614801": {
+  "note": "The official answer key also includes C. In the course, adding noise to the targets counts as regularisation, and the key seems to read option C that way. Both answers are accepted here.",
+  "alt": {
+   "L": [
+    "A",
+    "B",
+    "D"
+   ]
+  }
+ },
+ "640653450804": {
+  "note": "The official answer key marks all four options as correct, which happens when a question is cancelled or everyone gets the marks. Only C is true, as shown below. Both answers are accepted here.",
+  "alt": {
+   "L": [
+    "C"
+   ]
+  }
+ },
+ "640653455634": {
+  "note": "The official answer key marks all four options as correct, which happens when a question is cancelled or everyone gets the marks. Only C is true, as shown below. Both answers are accepted here.",
+  "alt": {
+   "L": [
+    "C"
+   ]
+  }
+ },
+ "640653450806": {
+  "note": "The official answer key says C and D. It reads p as the probability of keeping a neuron, the way the course lectures do. Read literally, “dropout probability 0.75” means 75% are dropped, which gives B and E, as shown below. In the exam, check which meaning the question gives p. Both answers are accepted here.",
+  "alt": {
+   "L": [
+    "B",
+    "E"
+   ]
+  }
+ },
+ "640653455636": {
+  "note": "The official answer key says C and D. It reads p as the probability of keeping a neuron, the way the course lectures do. Read literally, “dropout probability 0.75” means 75% are dropped, which gives B and E, as shown below. In the exam, check which meaning the question gives p. Both answers are accepted here.",
+  "alt": {
+   "L": [
+    "B",
+    "E"
+   ]
+  }
+ },
+ "640653699294": {
+  "note": "The official answer key says C and D. It reads p as the probability of keeping a neuron, the way the course lectures do. Read literally, “dropout probability 0.75” means 75% are dropped, which gives B and E, as shown below. In the exam, check which meaning the question gives p. Both answers are accepted here.",
+  "alt": {
+   "L": [
+    "B",
+    "E"
+   ]
+  }
+ },
+ "640653450794": {
+  "note": "The official answer key says A and E, taking “8 inputs” to mean the 8 possible input combinations. The function has 3 input variables, which leaves only E. Both answers are accepted here.",
+  "alt": {
+   "L": [
+    "E"
+   ]
+  }
+ },
+ "640653450801": {
+  "note": "The official answer key gives 0.3 to 0.36. Working from the printed numbers gives 0.25, as shown below. Both answers are accepted here.",
+  "alt": {
+   "lo": 0.245,
+   "hi": 0.255
+  }
+ },
+ "640653455631": {
+  "note": "The official answer key gives 0.3 to 0.36. Working from the printed numbers gives 0.25, as shown below. Both answers are accepted here.",
+  "alt": {
+   "lo": 0.245,
+   "hi": 0.255
+  }
+ },
+ "640653450819": {
+  "note": "The official answer key says A: the column of W_context that the one-hot input picks out. The row of W_word is the other vector learned for the same word, which is the reading below. Both answers are accepted here.",
+  "alt": {
+   "L": [
+    "D"
+   ]
+  }
+ },
+ "640653455649": {
+  "note": "The official answer key says A: the column of W_context that the one-hot input picks out. The row of W_word is the other vector learned for the same word, which is the reading below. Both answers are accepted here.",
+  "alt": {
+   "L": [
+    "D"
+   ]
+  }
+ },
+ "640653450822": {
+  "note": "The official answer key gives 0.03 to 0.04. Working from the printed numbers gives 0.048, as shown below. Both answers are accepted here.",
+  "alt": {
+   "lo": 0.046,
+   "hi": 0.05
+  }
+ },
+ "640653455653": {
+  "note": "The official answer key gives 1.06 to 1.1. Working from the printed numbers gives 1.046, as shown below. Both answers are accepted here.",
+  "alt": {
+   "lo": 1.04,
+   "hi": 1.05
+  }
+ },
+ "640653699286": {
+  "note": "The official answer key says only D. The November 2022 papers ask the same question and their keys say B and D, which also matches the working below. Both answers are accepted here.",
+  "alt": {
+   "L": [
+    "B",
+    "D"
+   ]
+  }
+ },
+ "640653699300": {
+  "note": "The official answer key gives 2500. It counts a separate output matrix for each of the four context words (500 + 4 × 500). In the usual skip-gram model the four outputs share one matrix, which gives 1000, as shown below. Both answers are accepted here.",
+  "alt": {
+   "lo": 1000,
+   "hi": 1000
+  }
+ },
+ "640653564745": {
+  "note": "The official answer key gives 2500. It counts a separate output matrix for each of the four context words (500 + 4 × 500). In the usual skip-gram model the four outputs share one matrix, which gives 1000, as shown below. Both answers are accepted here.",
+  "alt": {
+   "lo": 1000,
+   "hi": 1000
+  }
+ },
+ "640653564732": {
+  "note": "The official answer key says C (OR). The plotted values for thresholds 1 to 5 do match OR, but the point at threshold 0 does not, which is why the strict answer below is E. Both answers are accepted here.",
+  "alt": {
+   "L": [
+    "E"
+   ]
+  }
+ },
+ "640653699296": {
+  "note": "The question leaves out the pooling window size. The official answer uses the usual window: 2 × 2 with stride 2.",
+  "sol": "**Idea.** Max pooling passes on only the largest number in each window. In backpropagation, only that number receives a gradient. Every other number in the window gets 0.\n\n**Steps.** (window $2 \\times 2$, stride 2)\n1. $H_{10}$ is the element in row 1, column 0, counting from 0. Its value is 3.\n2. Its window is the top-left one: $\\begin{bmatrix} 1 & 2 \\\\ 3 & 0 \\end{bmatrix}$. The maximum is 3, so $H_{10}$ is the element that is passed on.\n3. The prediction is the sum of the pooled values, so $\\frac{\\partial \\hat{y}}{\\partial H_{10}} = 1$.\n4. Chain rule: $\\frac{\\partial L}{\\partial H_{10}} = \\frac{\\partial L}{\\partial \\hat{y}} \\times 1 = 1.5$.\n\n**Watch out.** If $H_{10}$ had not been the largest value in its window, the gradient would be 0."
+ },
+ "640653566998": {
+  "alt": {
+   "L": [
+    "A",
+    "C",
+    "G"
+   ]
+  },
+  "note": "The official answer key also marks E. L2 pulls weights towards zero but does not make them exactly zero, so it does not give sparse parameters (L1 does). Both answers are accepted here."
+ },
+ "640653567004": {
+  "alt": {
+   "lo": 1000,
+   "hi": 1000
+  },
+  "note": "The official answer key gives 2500. It counts a separate output matrix for each of the four context words (500 + 4 × 500). In the usual skip-gram model the four outputs share one matrix, which gives 1000, as shown below. Both answers are accepted here."
+ },
+ "640653566996": {
+  "alt": {
+   "lo": 8000,
+   "hi": 8000
+  },
+  "note": "The official answer key gives 16000, counting two moves per batch for Nesterov: the look-ahead and the final step. Counting one update per batch gives 8000, as shown below. Both answers are accepted here."
+ },
+ "640653698504": {
+  "alt": {
+   "L": [
+    "A",
+    "C",
+    "G"
+   ]
+  },
+  "note": "The official answer key also marks E. L2 pulls weights towards zero but does not make them exactly zero, so it does not give sparse parameters (L1 does). Both answers are accepted here."
+ },
+ "640653698506": {
+  "note": "The question leaves out the pooling window size. The official answer uses the usual window: 2 × 2 with stride 2.",
+  "sol": "**Idea.** Max pooling passes on only the largest number in each window. In backpropagation, only that number receives a gradient. Every other number in the window gets 0.\n\n**Steps.** (window $2 \\times 2$, stride 2)\n1. $H_{10}$ is the element in row 1, column 0, counting from 0. Its value is 3.\n2. Its window is the top-left one: $\\begin{bmatrix} 1 & 2 \\\\ 3 & 0 \\end{bmatrix}$. The maximum is 3, so $H_{10}$ is the element that is passed on.\n3. The prediction is the sum of the pooled values, so $\\frac{\\partial \\hat{y}}{\\partial H_{10}} = 1$.\n4. Chain rule: $\\frac{\\partial L}{\\partial H_{10}} = \\frac{\\partial L}{\\partial \\hat{y}} \\times 1 = 2.5$.\n\n**Watch out.** If $H_{10}$ had not been the largest value in its window, the gradient would be 0."
+ },
+ "640653698512": {
+  "note": "The official answer key says A: the column of W_context that the one-hot input picks out. The row of W_word is the other vector learned for the same word, which is the reading below. Both answers are accepted here.",
+  "alt": {
+   "L": [
+    "D"
+   ]
+  }
+ }
+}

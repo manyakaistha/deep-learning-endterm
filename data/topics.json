@@ -1,0 +1,15 @@
+{
+ "held": "2026T2_ET_AN",
+ "tiers": {"A": "Must know", "B": "Should know", "C": "If time allows"},
+ "topics": [
+  {"id": "transformers", "name": "Self-attention and Transformers", "blurb": "Queries, keys and values, multi-head parameter counts, masks, the feed-forward layer"},
+  {"id": "embeddings", "name": "Word embeddings", "blurb": "Vocabulary, co-occurrence, PMI, SVD, CBOW, skip-gram, negative sampling"},
+  {"id": "rnn", "name": "RNN, LSTM and GRU", "blurb": "Parameter counts, a forward pass by hand, loss, backpropagation through time, gates"},
+  {"id": "cnn", "name": "CNN calculations", "blurb": "Output size, parameter counts, convolve then ReLU then pool, gradients of a filter"},
+  {"id": "seq2seq", "name": "Encoder-decoder and attention", "blurb": "The bottleneck, attention scores, weights and the context vector, image captioning"},
+  {"id": "optimizers", "name": "Gradient descent and optimisers", "blurb": "Update rules, momentum, AdaGrad, RMSProp, Adam, batch sizes, learning-rate schedules"},
+  {"id": "backprop", "name": "Neurons, activations and backpropagation", "blurb": "Forward pass, slopes, saturation, dead ReLU, zero initialisation, network size"},
+  {"id": "regularisation", "name": "Overfitting and regularisation", "blurb": "Bias and variance, L2, dropout, early stopping, ensembles"},
+  {"id": "perceptron", "name": "MP neuron and perceptron", "blurb": "Thresholds, Boolean functions, linear separability, XOR"}
+ ]
+}

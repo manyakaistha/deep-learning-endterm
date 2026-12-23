@@ -1,0 +1,1826 @@
+{
+"2026T2_ET_FN": {
+"2": [
+"backprop",
+"prelu-neuron"
+],
+"3": [
+"cnn",
+"output-size-params"
+],
+"4": [
+"optimizers",
+"gd-by-hand"
+],
+"5": [
+"optimizers",
+"gd-diverge"
+],
+"6": [
+"optimizers",
+"adagrad-by-hand"
+],
+"7": [
+"optimizers",
+"adagrad-why"
+],
+"8": [
+"backprop",
+"backprop-chain"
+],
+"9": [
+"transformers",
+"mha-params"
+],
+"10": [
+"transformers",
+"qkv-params"
+],
+"11": [
+"transformers",
+"attention-score-count"
+],
+"12": [
+"transformers",
+"attention-vs-dense"
+],
+"13": [
+"transformers",
+"self-attention-by-hand"
+],
+"14": [
+"transformers",
+"self-attention-by-hand"
+],
+"15": [
+"transformers",
+"self-attention-by-hand"
+],
+"16": [
+"seq2seq",
+"bottleneck"
+],
+"17": [
+"embeddings",
+"negative-sampling-loss"
+],
+"18": [
+"embeddings",
+"negative-sampling-update"
+],
+"19": [
+"embeddings",
+"pmi"
+],
+"20": [
+"embeddings",
+"pmi"
+],
+"21": [
+"optimizers",
+"batch-size"
+]
+},
+"2026T2_ET_AN": {
+"2": [
+"cnn",
+"network-params"
+],
+"3": [
+"backprop",
+"backprop-chain"
+],
+"4": [
+"backprop",
+"relu-maxout"
+],
+"5": [
+"backprop",
+"relu-maxout"
+],
+"6": [
+"backprop",
+"dead-relu"
+],
+"7": [
+"backprop",
+"relu-maxout"
+],
+"8": [
+"seq2seq",
+"captioning"
+],
+"9": [
+"seq2seq",
+"captioning"
+],
+"10": [
+"seq2seq",
+"additive-attention"
+],
+"11": [
+"seq2seq",
+"additive-attention"
+],
+"12": [
+"seq2seq",
+"additive-attention"
+],
+"13": [
+"rnn",
+"vanishing-gradient"
+],
+"14": [
+"rnn",
+"vanishing-gradient"
+],
+"15": [
+"rnn",
+"vanishing-gradient"
+],
+"16": [
+"embeddings",
+"skipgram-forward"
+],
+"17": [
+"embeddings",
+"skipgram-forward"
+],
+"18": [
+"embeddings",
+"svd"
+],
+"19": [
+"embeddings",
+"svd"
+],
+"20": [
+"regularisation",
+"l2-update"
+]
+},
+"2026T1_ET_FN": {
+"2": [
+"cnn",
+"same-padding"
+],
+"3": [
+"rnn",
+"rnn-vs-lstm"
+],
+"4": [
+"backprop",
+"activation-slope"
+],
+"5": [
+"perceptron",
+"xor-network"
+],
+"6": [
+"transformers",
+"attention-types"
+],
+"7": [
+"backprop",
+"zero-init"
+],
+"8": [
+"backprop",
+"zero-init"
+],
+"9": [
+"backprop",
+"zero-init"
+],
+"10": [
+"cnn",
+"network-params"
+],
+"11": [
+"cnn",
+"conv-gradient"
+],
+"12": [
+"regularisation",
+"fix-overfitting"
+],
+"13": [
+"transformers",
+"mha-concepts"
+],
+"14": [
+"embeddings",
+"co-occurrence"
+],
+"15": [
+"embeddings",
+"pmi"
+],
+"16": [
+"embeddings",
+"svd"
+],
+"17": [
+"transformers",
+"scaled-attention-shape"
+],
+"18": [
+"transformers",
+"mha-params"
+],
+"19": [
+"transformers",
+"ffn-params"
+],
+"20": [
+"embeddings",
+"cbow-loss"
+],
+"21": [
+"embeddings",
+"skipgram-pairs"
+]
+},
+"2026T1_ET_AN": {
+"2": [
+"cnn",
+"conv-by-hand"
+],
+"3": [
+"optimizers",
+"gd-by-hand"
+],
+"4": [
+"optimizers",
+"adagrad-by-hand"
+],
+"5": [
+"backprop",
+"dead-relu"
+],
+"6": [
+"backprop",
+"dead-relu"
+],
+"7": [
+"backprop",
+"dead-relu"
+],
+"8": [
+"cnn",
+"network-params"
+],
+"9": [
+"regularisation",
+"fix-overfitting"
+],
+"10": [
+"perceptron",
+"xor-network"
+],
+"11": [
+"transformers",
+"transformer-vs-rnn"
+],
+"12": [
+"transformers",
+"mha-concepts"
+],
+"13": [
+"embeddings",
+"vocabulary"
+],
+"14": [
+"embeddings",
+"co-occurrence"
+],
+"15": [
+"rnn",
+"rnn-params"
+],
+"16": [
+"rnn",
+"rnn-unrolling"
+],
+"17": [
+"rnn",
+"sequence-tasks"
+],
+"18": [
+"transformers",
+"qkv-shapes"
+],
+"19": [
+"transformers",
+"qkv-shapes"
+],
+"20": [
+"embeddings",
+"bigram-params"
+]
+},
+"2025T3_ET_FN": {
+"2": [
+"embeddings",
+"embedding-vs-onehot"
+],
+"3": [
+"transformers",
+"transformer-vs-rnn"
+],
+"4": [
+"perceptron",
+"mp-threshold"
+],
+"5": [
+"optimizers",
+"optimizer-concepts"
+],
+"6": [
+"backprop",
+"saturation"
+],
+"7": [
+"backprop",
+"deep-net-training"
+],
+"8": [
+"transformers",
+"attention-score-count"
+],
+"9": [
+"rnn",
+"lstm-gru-params"
+],
+"10": [
+"cnn",
+"conv-by-hand"
+],
+"11": [
+"embeddings",
+"skipgram-pairs"
+],
+"12": [
+"embeddings",
+"skipgram-forward"
+],
+"13": [
+"embeddings",
+"skipgram-forward"
+],
+"14": [
+"embeddings",
+"skipgram-forward"
+],
+"15": [
+"embeddings",
+"weights-updated"
+],
+"16": [
+"seq2seq",
+"additive-attention"
+],
+"17": [
+"seq2seq",
+"additive-attention"
+],
+"18": [
+"seq2seq",
+"additive-attention"
+]
+},
+"2025T3_ET_AN": {
+"2": [
+"embeddings",
+"co-occurrence"
+],
+"3": [
+"transformers",
+"attention-types"
+],
+"4": [
+"transformers",
+"masked-attention"
+],
+"5": [
+"cnn",
+"conv-vs-dense"
+],
+"6": [
+"rnn",
+"lstm-gru-gates"
+],
+"7": [
+"optimizers",
+"lr-schedule"
+],
+"8": [
+"backprop",
+"step-vs-sigmoid"
+],
+"9": [
+"backprop",
+"sigmoid-shape"
+],
+"10": [
+"seq2seq",
+"captioning-params"
+],
+"11": [
+"embeddings",
+"cbow-forward"
+],
+"12": [
+"embeddings",
+"cbow-forward"
+],
+"13": [
+"embeddings",
+"weights-updated"
+],
+"14": [
+"rnn",
+"rnn-forward"
+],
+"15": [
+"rnn",
+"rnn-forward"
+],
+"16": [
+"rnn",
+"rnn-loss"
+],
+"17": [
+"rnn",
+"bptt"
+]
+},
+"2025T2_ET_FN": {
+"98": [
+"perceptron",
+"mp-threshold"
+],
+"99": [
+"regularisation",
+"optimisation-vs-regularisation"
+],
+"100": [
+"backprop",
+"tower-function"
+],
+"101": [
+"backprop",
+"backprop-chain"
+],
+"102": [
+"transformers",
+"self-attention-by-hand"
+],
+"103": [
+"transformers",
+"self-attention-by-hand"
+],
+"104": [
+"transformers",
+"self-attention-by-hand"
+],
+"105": [
+"cnn",
+"conv-by-hand"
+],
+"106": [
+"cnn",
+"conv-by-hand"
+],
+"107": [
+"cnn",
+"conv-gradient"
+],
+"108": [
+"embeddings",
+"cbow-good-bad-ugly"
+],
+"109": [
+"embeddings",
+"cbow-good-bad-ugly"
+],
+"110": [
+"embeddings",
+"cbow-good-bad-ugly"
+],
+"111": [
+"rnn",
+"toy-rnn"
+],
+"112": [
+"rnn",
+"toy-rnn"
+],
+"113": [
+"rnn",
+"toy-rnn"
+],
+"114": [
+"rnn",
+"toy-rnn"
+],
+"115": [
+"backprop",
+"skip-connection"
+],
+"116": [
+"backprop",
+"skip-connection"
+]
+},
+"2025T2_ET_AN": {
+"104": [
+"regularisation",
+"generalisation"
+],
+"105": [
+"backprop",
+"pretraining"
+],
+"106": [
+"optimizers",
+"sparse-features"
+],
+"107": [
+"cnn",
+"conv-by-hand"
+],
+"108": [
+"seq2seq",
+"additive-attention"
+],
+"109": [
+"seq2seq",
+"additive-attention"
+],
+"110": [
+"seq2seq",
+"additive-attention"
+],
+"111": [
+"transformers",
+"scaled-attention-shape"
+],
+"112": [
+"transformers",
+"mha-params"
+],
+"113": [
+"transformers",
+"ffn-params"
+],
+"114": [
+"embeddings",
+"cbow-good-bad-ugly"
+],
+"115": [
+"embeddings",
+"cbow-good-bad-ugly"
+],
+"116": [
+"embeddings",
+"cbow-good-bad-ugly"
+],
+"117": [
+"rnn",
+"toy-rnn"
+],
+"118": [
+"rnn",
+"toy-rnn"
+],
+"119": [
+"rnn",
+"toy-rnn"
+],
+"120": [
+"rnn",
+"toy-rnn"
+],
+"121": [
+"backprop",
+"skip-connection"
+],
+"122": [
+"backprop",
+"skip-connection"
+]
+},
+"2024T3_ET_AN": {
+"84": [
+"perceptron",
+"mp-threshold"
+],
+"85": [
+"cnn",
+"conv-vs-dense"
+],
+"86": [
+"rnn",
+"lstm-gru-gates"
+],
+"87": [
+"optimizers",
+"gd-direction"
+],
+"88": [
+"optimizers",
+"rmsprop"
+],
+"89": [
+"backprop",
+"deep-net-training"
+],
+"90": [
+"seq2seq",
+"context-vector"
+],
+"91": [
+"transformers",
+"self-attention-concepts"
+],
+"92": [
+"backprop",
+"sigmoid-step"
+],
+"93": [
+"backprop",
+"sigmoid-step"
+],
+"94": [
+"backprop",
+"sigmoid-step"
+],
+"95": [
+"regularisation",
+"fix-overfitting"
+],
+"96": [
+"embeddings",
+"cbow-params"
+],
+"97": [
+"embeddings",
+"cbow-loss"
+],
+"98": [
+"embeddings",
+"skipgram-pairs"
+],
+"99": [
+"rnn",
+"rnn-params"
+],
+"100": [
+"rnn",
+"rnn-params"
+],
+"101": [
+"rnn",
+"zero-init-rnn"
+],
+"102": [
+"rnn",
+"zero-init-rnn"
+],
+"103": [
+"transformers",
+"encoder-decoder-concepts"
+],
+"104": [
+"transformers",
+"decoder-params"
+]
+},
+"2024T2_ET_AN": {
+"96": [
+"perceptron",
+"mp-count"
+],
+"97": [
+"optimizers",
+"epochs-batches"
+],
+"98": [
+"embeddings",
+"hierarchical-softmax"
+],
+"99": [
+"embeddings",
+"skipgram-params"
+],
+"100": [
+"rnn",
+"rnn-params"
+],
+"101": [
+"transformers",
+"decoder-params"
+],
+"102": [
+"backprop",
+"zero-init-loss"
+],
+"103": [
+"backprop",
+"zero-init-loss"
+],
+"104": [
+"cnn",
+"conv-by-hand"
+],
+"105": [
+"backprop",
+"activation-slope"
+],
+"106": [
+"optimizers",
+"batch-size"
+],
+"107": [
+"regularisation",
+"early-stopping"
+],
+"108": [
+"regularisation",
+"dropout"
+],
+"109": [
+"backprop",
+"pretraining"
+],
+"110": [
+"backprop",
+"activation-slope"
+],
+"111": [
+"embeddings",
+"pmi"
+],
+"112": [
+"embeddings",
+"svd"
+],
+"113": [
+"seq2seq",
+"time-steps"
+],
+"114": [
+"seq2seq",
+"bottleneck"
+],
+"115": [
+"seq2seq",
+"context-vector"
+],
+"116": [
+"transformers",
+"mha-concepts"
+],
+"117": [
+"transformers",
+"encoder-decoder-concepts"
+],
+"118": [
+"rnn",
+"lstm-gru-params"
+],
+"119": [
+"rnn",
+"zero-init-rnn"
+],
+"120": [
+"rnn",
+"lstm-gru-params"
+]
+},
+"2026T2_Q2_NA": {
+"2": [
+"regularisation",
+"generalisation"
+],
+"3": [
+"optimizers",
+"lr-schedule"
+],
+"4": [
+"optimizers",
+"rmsprop"
+],
+"5": [
+"optimizers",
+"adagrad-why"
+],
+"6": [
+"regularisation",
+"ensembles"
+],
+"7": [
+"regularisation",
+"ensembles"
+],
+"8": [
+"regularisation",
+"dropout"
+],
+"9": [
+"regularisation",
+"dropout"
+],
+"10": [
+"backprop",
+"prelu-neuron"
+],
+"11": [
+"backprop",
+"prelu-neuron"
+],
+"12": [
+"backprop",
+"relu-maxout"
+],
+"13": [
+"backprop",
+"saturation"
+],
+"14": [
+"backprop",
+"dead-relu"
+],
+"15": [
+"cnn",
+"conv-gradient"
+],
+"16": [
+"cnn",
+"conv-gradient"
+],
+"17": [
+"cnn",
+"same-padding"
+],
+"18": [
+"cnn",
+"output-size-params"
+],
+"19": [
+"cnn",
+"output-size-params"
+],
+"20": [
+"optimizers",
+"optimizer-concepts"
+]
+},
+"2024T1_ET_FN": {
+"121": [
+"regularisation",
+"generalisation"
+],
+"122": [
+"backprop",
+"backprop-chain"
+],
+"123": [
+"optimizers",
+"batch-size"
+],
+"124": [
+"optimizers",
+"optimizer-concepts"
+],
+"125": [
+"backprop",
+"saturation"
+],
+"126": [
+"rnn",
+"lstm-gru-params"
+],
+"127": [
+"rnn",
+"lstm-gru-gates"
+],
+"128": [
+"regularisation",
+"ensembles"
+],
+"129": [
+"regularisation",
+"ensembles"
+],
+"130": [
+"cnn",
+"network-params"
+],
+"131": [
+"embeddings",
+"cbow-params"
+],
+"132": [
+"embeddings",
+"cbow-loss"
+],
+"133": [
+"embeddings",
+"skipgram-pairs"
+],
+"134": [
+"embeddings",
+"negative-sampling-updates"
+],
+"135": [
+"rnn",
+"rnn-params"
+],
+"136": [
+"rnn",
+"zero-init-rnn"
+],
+"137": [
+"rnn",
+"zero-init-rnn"
+],
+"138": [
+"rnn",
+"vanishing-gradient"
+]
+},
+"2023T2_ET_FN": {
+"75": [
+"perceptron",
+"mp-threshold"
+],
+"76": [
+"seq2seq",
+"bottleneck"
+],
+"77": [
+"perceptron",
+"mp-count"
+],
+"78": [
+"regularisation",
+"fix-overfitting"
+],
+"79": [
+"backprop",
+"sigmoid-step"
+],
+"80": [
+"optimizers",
+"lr-schedule"
+],
+"81": [
+"cnn",
+"output-size-params"
+],
+"82": [
+"rnn",
+"rnn-forward"
+],
+"83": [
+"backprop",
+"dense-params"
+],
+"84": [
+"backprop",
+"dense-params"
+],
+"85": [
+"backprop",
+"output-loss"
+],
+"86": [
+"embeddings",
+"vocabulary"
+],
+"87": [
+"embeddings",
+"vocabulary"
+],
+"88": [
+"optimizers",
+"adam"
+],
+"89": [
+"regularisation",
+"generalisation"
+],
+"90": [
+"embeddings",
+"word2vec-gradient"
+],
+"91": [
+"embeddings",
+"word2vec-gradient"
+]
+},
+"2024T1_ET_AN": {
+"51": [
+"perceptron",
+"mp-count"
+],
+"52": [
+"backprop",
+"tower-function"
+],
+"53": [
+"backprop",
+"backprop-chain"
+],
+"54": [
+"optimizers",
+"batch-size"
+],
+"55": [
+"optimizers",
+"optimizer-concepts"
+],
+"56": [
+"optimizers",
+"lr-schedule"
+],
+"57": [
+"regularisation",
+"ensembles"
+],
+"58": [
+"regularisation",
+"ensembles"
+],
+"59": [
+"cnn",
+"network-params"
+],
+"60": [
+"embeddings",
+"cbow-params"
+],
+"61": [
+"embeddings",
+"cbow-loss"
+],
+"62": [
+"embeddings",
+"skipgram-pairs"
+],
+"63": [
+"embeddings",
+"negative-sampling-updates"
+],
+"64": [
+"rnn",
+"rnn-params"
+],
+"65": [
+"rnn",
+"zero-init-rnn"
+],
+"66": [
+"rnn",
+"zero-init-rnn"
+],
+"67": [
+"rnn",
+"vanishing-gradient"
+],
+"68": [
+"rnn",
+"lstm-gru-gates"
+]
+},
+"2023T3_ET_AN": {
+"83": [
+"perceptron",
+"perceptron-learning"
+],
+"84": [
+"backprop",
+"tower-function"
+],
+"85": [
+"backprop",
+"sigmoid-shape"
+],
+"86": [
+"optimizers",
+"optimizer-concepts"
+],
+"87": [
+"optimizers",
+"batch-size"
+],
+"88": [
+"regularisation",
+"generalisation"
+],
+"89": [
+"regularisation",
+"dropout"
+],
+"90": [
+"optimizers",
+"contours"
+],
+"91": [
+"backprop",
+"backprop-chain"
+],
+"92": [
+"backprop",
+"dense-params"
+],
+"93": [
+"backprop",
+"dense-params"
+],
+"94": [
+"embeddings",
+"vocabulary"
+],
+"95": [
+"embeddings",
+"vocabulary"
+],
+"96": [
+"rnn",
+"rnn-params"
+],
+"97": [
+"rnn",
+"rnn-unrolling"
+],
+"98": [
+"rnn",
+"rnn-unrolling"
+],
+"99": [
+"embeddings",
+"skipgram-params"
+],
+"100": [
+"cnn",
+"conv-gradient"
+]
+},
+"2023T2_ET_AN": {
+"75": [
+"perceptron",
+"mp-threshold"
+],
+"76": [
+"seq2seq",
+"bottleneck"
+],
+"77": [
+"perceptron",
+"mp-count"
+],
+"78": [
+"regularisation",
+"early-stopping"
+],
+"79": [
+"regularisation",
+"fix-overfitting"
+],
+"80": [
+"backprop",
+"sigmoid-step"
+],
+"81": [
+"optimizers",
+"lr-schedule"
+],
+"82": [
+"cnn",
+"output-size-params"
+],
+"83": [
+"rnn",
+"rnn-forward"
+],
+"84": [
+"backprop",
+"dense-params"
+],
+"85": [
+"backprop",
+"dense-params"
+],
+"86": [
+"backprop",
+"output-loss"
+],
+"87": [
+"embeddings",
+"vocabulary"
+],
+"88": [
+"embeddings",
+"vocabulary"
+],
+"89": [
+"optimizers",
+"adam"
+],
+"90": [
+"embeddings",
+"word2vec-gradient"
+],
+"91": [
+"embeddings",
+"word2vec-gradient"
+]
+},
+"2023T1_ET_FN": {
+"108": [
+"perceptron",
+"mp-threshold"
+],
+"109": [
+"embeddings",
+"static-embedding"
+],
+"110": [
+"backprop",
+"sigmoid-step"
+],
+"111": [
+"cnn",
+"output-size-params"
+],
+"112": [
+"embeddings",
+"skipgram-params"
+],
+"113": [
+"backprop",
+"dense-params"
+],
+"114": [
+"backprop",
+"zero-init-loss"
+],
+"115": [
+"backprop",
+"zero-init"
+],
+"116": [
+"optimizers",
+"contours"
+],
+"117": [
+"regularisation",
+"l2-update"
+],
+"118": [
+"optimizers",
+"batch-size"
+],
+"119": [
+"embeddings",
+"vocabulary"
+],
+"120": [
+"embeddings",
+"co-occurrence"
+],
+"121": [
+"rnn",
+"rnn-forward"
+],
+"122": [
+"rnn",
+"rnn-forward"
+],
+"123": [
+"seq2seq",
+"bottleneck"
+]
+},
+"2022T3_ET_FN": {
+"62": [
+"perceptron",
+"perceptron-learning"
+],
+"63": [
+"optimizers",
+"batch-size"
+],
+"64": [
+"perceptron",
+"mp-count"
+],
+"65": [
+"perceptron",
+"mp-threshold"
+],
+"66": [
+"backprop",
+"sigmoid-shape"
+],
+"67": [
+"optimizers",
+"momentum"
+],
+"68": [
+"optimizers",
+"adam"
+],
+"69": [
+"regularisation",
+"generalisation"
+],
+"70": [
+"regularisation",
+"dropout"
+],
+"71": [
+"backprop",
+"dense-params"
+],
+"72": [
+"backprop",
+"output-loss"
+],
+"73": [
+"backprop",
+"output-loss"
+],
+"74": [
+"backprop",
+"output-gradient"
+],
+"75": [
+"backprop",
+"saturation"
+],
+"76": [
+"backprop",
+"saturation"
+],
+"77": [
+"backprop",
+"saturation"
+],
+"78": [
+"cnn",
+"output-size-params"
+],
+"79": [
+"cnn",
+"output-size-params"
+],
+"80": [
+"cnn",
+"output-size-params"
+],
+"81": [
+"cnn",
+"output-size-params"
+],
+"82": [
+"embeddings",
+"vocabulary"
+],
+"83": [
+"embeddings",
+"cbow-params"
+],
+"84": [
+"embeddings",
+"cbow-params"
+],
+"85": [
+"embeddings",
+"cbow-params"
+],
+"86": [
+"rnn",
+"rnn-forward"
+],
+"87": [
+"rnn",
+"rnn-forward"
+],
+"88": [
+"rnn",
+"rnn-concepts"
+]
+},
+"2022T3_ET_AN": {
+"62": [
+"perceptron",
+"mp-threshold"
+],
+"63": [
+"backprop",
+"sigmoid-shape"
+],
+"64": [
+"optimizers",
+"momentum"
+],
+"65": [
+"optimizers",
+"adam"
+],
+"66": [
+"regularisation",
+"generalisation"
+],
+"67": [
+"regularisation",
+"dropout"
+],
+"68": [
+"perceptron",
+"mp-count"
+],
+"69": [
+"perceptron",
+"perceptron-learning"
+],
+"70": [
+"optimizers",
+"batch-size"
+],
+"71": [
+"backprop",
+"dense-params"
+],
+"72": [
+"backprop",
+"output-loss"
+],
+"73": [
+"backprop",
+"output-loss"
+],
+"74": [
+"backprop",
+"output-gradient"
+],
+"75": [
+"backprop",
+"saturation"
+],
+"76": [
+"backprop",
+"saturation"
+],
+"77": [
+"backprop",
+"saturation"
+],
+"78": [
+"cnn",
+"output-size-params"
+],
+"79": [
+"cnn",
+"output-size-params"
+],
+"80": [
+"cnn",
+"output-size-params"
+],
+"81": [
+"cnn",
+"output-size-params"
+],
+"82": [
+"embeddings",
+"vocabulary"
+],
+"83": [
+"embeddings",
+"cbow-params"
+],
+"84": [
+"embeddings",
+"cbow-params"
+],
+"85": [
+"embeddings",
+"cbow-params"
+],
+"86": [
+"rnn",
+"rnn-forward"
+],
+"87": [
+"rnn",
+"rnn-forward"
+],
+"88": [
+"rnn",
+"rnn-concepts"
+]
+},
+"2025T3_Q2_NA": {
+"75": [
+"regularisation",
+"l2-update"
+],
+"76": [
+"backprop",
+"forward-pass"
+],
+"77": [
+"cnn",
+"conv-concepts"
+],
+"78": [
+"optimizers",
+"optimizer-concepts"
+],
+"79": [
+"regularisation",
+"fix-overfitting"
+],
+"80": [
+"optimizers",
+"adam"
+],
+"81": [
+"regularisation",
+"generalisation"
+],
+"83": [
+"backprop",
+"relu-gradient"
+],
+"84": [
+"backprop",
+"relu-gradient"
+],
+"85": [
+"backprop",
+"relu-gradient"
+],
+"86": [
+"cnn",
+"conv-by-hand"
+],
+"87": [
+"cnn",
+"conv-by-hand"
+],
+"88": [
+"cnn",
+"conv-by-hand"
+]
+},
+"2026T1_Q2_NA": {
+"2": [
+"optimizers",
+"optimizer-concepts"
+],
+"3": [
+"regularisation",
+"dropout"
+],
+"4": [
+"optimizers",
+"optimizer-concepts"
+],
+"6": [
+"backprop",
+"relu-gradient"
+],
+"9": [
+"regularisation",
+"bias-variance"
+],
+"10": [
+"regularisation",
+"bias-variance"
+],
+"11": [
+"backprop",
+"forward-pass"
+],
+"12": [
+"regularisation",
+"l2-update"
+]
+},
+"2023T1_ET_AN": {
+"109": [
+"perceptron",
+"mp-threshold"
+],
+"110": [
+"backprop",
+"dense-params"
+],
+"111": [
+"backprop",
+"zero-init-loss"
+],
+"112": [
+"backprop",
+"zero-init"
+],
+"113": [
+"rnn",
+"rnn-forward"
+],
+"114": [
+"rnn",
+"rnn-forward"
+],
+"115": [
+"regularisation",
+"generalisation"
+],
+"116": [
+"backprop",
+"sigmoid-shape"
+],
+"117": [
+"regularisation",
+"l2-update"
+],
+"118": [
+"embeddings",
+"static-embedding"
+],
+"119": [
+"optimizers",
+"batch-size"
+],
+"120": [
+"cnn",
+"output-size-params"
+],
+"121": [
+"embeddings",
+"skipgram-params"
+],
+"122": [
+"optimizers",
+"epochs-batches"
+],
+"123": [
+"seq2seq",
+"bottleneck"
+],
+"124": [
+"embeddings",
+"vocabulary"
+],
+"125": [
+"embeddings",
+"co-occurrence"
+]
+},
+"2026T3_Q1": {
+"3": [
+"optimizers",
+"gd-diverge"
+],
+"6": [
+"optimizers",
+"momentum"
+],
+"7": [
+"optimizers",
+"optimizer-concepts"
+],
+"8": [
+"backprop",
+"sigmoid-step"
+],
+"9": [
+"optimizers",
+"momentum"
+],
+"11": [
+"perceptron",
+"mp-count"
+],
+"12": [
+"perceptron",
+"mp-count"
+],
+"13": [
+"perceptron",
+"mp-count"
+],
+"14": [
+"perceptron",
+"mp-count"
+],
+"15": [
+"perceptron",
+"xor-network"
+],
+"16": [
+"backprop",
+"forward-pass"
+],
+"17": [
+"backprop",
+"forward-pass"
+],
+"18": [
+"backprop",
+"forward-pass"
+],
+"19": [
+"backprop",
+"forward-pass"
+],
+"20": [
+"backprop",
+"forward-pass"
+],
+"21": [
+"backprop",
+"output-gradient"
+],
+"22": [
+"backprop",
+"output-gradient"
+]
+},
+"2023T3_ET_FN": {
+"81": [
+"perceptron",
+"mp-threshold"
+],
+"82": [
+"perceptron",
+"perceptron-learning"
+],
+"83": [
+"backprop",
+"sigmoid-step"
+],
+"84": [
+"backprop",
+"dense-params"
+],
+"85": [
+"optimizers",
+"contours"
+],
+"86": [
+"backprop",
+"backprop-chain"
+],
+"87": [
+"optimizers",
+"optimizer-concepts"
+],
+"88": [
+"optimizers",
+"batch-size"
+],
+"89": [
+"regularisation",
+"l2-update"
+],
+"90": [
+"cnn",
+"conv-gradient"
+],
+"91": [
+"embeddings",
+"cbow-params"
+],
+"92": [
+"embeddings",
+"cbow-params"
+],
+"93": [
+"embeddings",
+"vocabulary"
+],
+"94": [
+"embeddings",
+"vocabulary"
+],
+"95": [
+"rnn",
+"rnn-params"
+],
+"96": [
+"rnn",
+"rnn-unrolling"
+],
+"97": [
+"rnn",
+"rnn-unrolling"
+]
+}
+}

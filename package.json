@@ -1,0 +1,20 @@
+{
+  "name": "deep-learning-endterm",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check_site.mjs",
+    "test": "node --test tests/core.test.mjs",
+    "e2e": "node tests/e2e.mjs local"
+  },
+  "dependencies": {
+    "katex": "0.16.11",
+    "markdown-it": "14.1.0"
+  },
+  "devDependencies": {
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
+    "@fontsource/atkinson-hyperlegible-mono": "^5.3.1",
+    "playwright-core": "^1.66.1"
+  }
+}
