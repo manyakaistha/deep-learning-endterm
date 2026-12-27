@@ -18,7 +18,7 @@
   const BLOCK_ENV = /\\begin\{(?:[pbvBV]?matrix|array|cases|align\*?|aligned|gather\*?|split|tabular|equation\*?)\}/;
   const mathVis = tex => Math.max(1, tex.replace(/\\[a-zA-Z]+/g, 'x').replace(/[{}^_\s\\]/g, '').length);
   const flatMath = tex => tex.replace(/\s*\n\s*/g, ' ').replace(/\\dfrac\b/g, '\\frac').replace(/\\displaystyle\b/g, '').trim();
-  const isComplexMath = tex => BLOCK_ENV.test(tex) || tex.includes('\\\\') || tex.length > 90;
+  const isComplexMath = tex => BLOCK_ENV.test(tex) || tex.includes('\\\\') || tex.length > 90 || (tex.match(/,/g) || []).length >= 5;
 
   /* Strip code fences and markdown tables, marking where they stood so titles end with "…" instead of fragments. */
   function stripBlocks(src) {

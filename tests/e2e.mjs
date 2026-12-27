@@ -67,9 +67,9 @@ const S = {
     assert.deepEqual(r[1], []); return [p, `${r[0]} questions with solutions at 390px`];
   },
   async phone() { const a = await S.mock({ width: 390, height: 844 }); assert.deepEqual(a[0].errs, []); const x = await S.pages({ width: 390, height: 844 }); await go(x[0], 'index.html'); await x[0].click('#menu'); await x[0].click('.side a[href="practice.html"]'); assert.ok(await x[0].$('#pv')); return [x[0], a[1] + '; ' + x[1]]; },
-  async math() { /* walk visible text nodes outside KaTeX/code on every page, plus all drawn titles, questions, options, explanations, flags and solutions */
+  async math() { /* walk visible text nodes outside KaTeX/code on every page, widgets (default + changed), all drawn cards, and papers.html title widths at 390px */
     const p = await fresh({ width: 1280, height: 850 });
-    const scanFn = () => {
+    const scanFn = rootSel => {
       const SKIP = '.katex, code, pre, script, style, svg, textarea, option, noscript';
       const RE = [
         ['dollar', /\$/],
@@ -77,11 +77,17 @@ const S = {
         ['sub', /\b[a-zA-Z]+_[a-zA-Z0-9]+\b/],
         ['sup', /[a-zA-Z0-9)\]]\^[a-zA-Z0-9({-]/],
         ['greek', /[\u0370-\u03FF]/],
-        ['scripts', /[\u00B2\u00B3\u00B9\u2070-\u209F\u00BC-\u00BE\u2150-\u215E\u221A]/]
+        ['scripts', /[\u00B2\u00B3\u00B9\u2070-\u209F\u00BC-\u00BE\u2150-\u215E\u221A]/],
+        ['bold', /\*\*/],
+        ['mul', /\d\s?[x×*]\s?\d/],
+        ['sym', /[×≤≥≈→−√∑±]/],
+        ['eq', /\b[a-zA-Z]{1,2}\s*[=<>]\s*-?\d/]
       ];
       // Tiny justified allow-list (empty: no false positives needed yet).
       const ALLOW = [];
-      const hits = [], tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      const root = rootSel ? document.querySelector(rootSel) : document.body;
+      if (!root) return [];
+      const hits = [], tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
       let node;
       while ((node = tw.nextNode())) {
         const el = node.parentElement;
@@ -89,7 +95,7 @@ const S = {
         const cs = getComputedStyle(el);
         if (cs.display === 'none' || cs.visibility === 'hidden' || el.closest('[hidden]')) continue;
         const t = node.nodeValue;
-        if (!t || !t.trim() || ALLOW.some(a => a.test(t))) continue;
+        if (!t || !t.trim() || ALLOW.some(a => a.test(t.trim()))) continue;
         const why = [];
         for (const [k, re] of RE) { const m = t.match(re); if (m) why.push(`${k}:${m[0]}`); }
         if (why.length) hits.push({ why, tag: el.tagName.toLowerCase() + (el.className ? '.' + String(el.className).trim().replace(/\s+/g, '.') : ''), text: t.trim().slice(0, 120) });
@@ -101,14 +107,34 @@ const S = {
     for (const f of pages) {
       await go(p, f);
       if (f !== 'papers.html') await p.evaluate(() => document.querySelectorAll('details').forEach(d => d.open = true));
-      for (const h of await p.evaluate(scanFn)) found.push(`[${f}] (${h.why.join(',')}) <${h.tag}> ${h.text}`);
+      for (const h of await p.evaluate(scanFn, null)) found.push(`[${f}] (${h.why.join(',')}) <${h.tag}> ${h.text}`);
+      if (f === 'playground.html') {
+        const wids = await p.$$eval('.widget[data-w]', els => els.map(e => e.dataset.w));
+        for (const wn of wids) {
+          const sel = `.widget[data-w="${wn}"]`;
+          const info = await p.evaluate(s => {
+            const inp = document.querySelector(s)?.querySelector('input[type=number]:not(:disabled), input[type=range]:not(:disabled), select:not(:disabled), input[type=text]:not(:disabled)');
+            if (!inp) return null;
+            return { tag: inp.tagName, type: inp.type, name: inp.name, val: inp.value, min: inp.min, max: inp.max, step: inp.step, opts: inp.tagName === 'SELECT' ? [...inp.options].map(o => o.value) : null };
+          }, sel);
+          if (!info) continue;
+          const loc = p.locator(`${sel} [name="${info.name}"]`);
+          if (info.tag === 'SELECT' && info.opts.length > 1) await loc.selectOption(info.opts.find(v => v !== info.val));
+          else if (info.type === 'number' || info.type === 'range') {
+            const cur = Number(info.val), step = Number(info.step) || 1;
+            const max = info.max !== '' ? Number(info.max) : Infinity, min = info.min !== '' ? Number(info.min) : -Infinity;
+            await loc.fill(String(cur + step <= max ? cur + step : cur - step >= min ? cur - step : cur));
+          } else await loc.fill(info.val + ', 1');
+          for (const h of await p.evaluate(scanFn, sel)) found.push(`[${f}#${wn}:changed] (${h.why.join(',')}) <${h.tag}> ${h.text}`);
+        }
+      }
     }
     await go(p, 'papers.html');
     const qHits = await p.evaluate(() => {
       const m = document.querySelector('main'), out = [];
       const list = document.getElementById('list'); if (list) list.hidden = true;
       const SKIP = '.katex, code, pre, script, style, svg, textarea, option, noscript';
-      const RE = [['dollar', /\$/], ['cmd', /\\[a-zA-Z]{2,}/], ['sub', /\b[a-zA-Z]+_[a-zA-Z0-9]+\b/], ['sup', /[a-zA-Z0-9)\]]\^[a-zA-Z0-9({-]/], ['greek', /[\u0370-\u03FF]/], ['scripts', /[\u00B2\u00B3\u00B9\u2070-\u209F\u00BC-\u00BE\u2150-\u215E\u221A]/]];
+      const RE = [['dollar', /\$/], ['cmd', /\\[a-zA-Z]{2,}/], ['sub', /\b[a-zA-Z]+_[a-zA-Z0-9]+\b/], ['sup', /[a-zA-Z0-9)\]]\^[a-zA-Z0-9({-]/], ['greek', /[\u0370-\u03FF]/], ['scripts', /[\u00B2\u00B3\u00B9\u2070-\u209F\u00BC-\u00BE\u2150-\u215E\u221A]/], ['bold', /\*\*/], ['mul', /\d\s?[x×*]\s?\d/], ['sym', /[×≤≥≈→−√∑±]/], ['eq', /\b[a-zA-Z]{1,2}\s*[=<>]\s*-?\d/]];
       for (const q of BANK.questions) {
         const d = document.createElement('div');
         d.innerHTML = (q.g ? QCard.shared(q.g) : '') + QCard.html(q, { label: 'Q', reveal: true, answer: null });
@@ -131,11 +157,13 @@ const S = {
     await go(p, 'papers.html');
     const over = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     assert.ok(over <= 1, `papers.html overflows by ${over}px at 390px`);
+    const badTtl = await p.evaluate(() => [...document.querySelectorAll('.ttl')].filter(el => el.scrollWidth > el.clientWidth + 1).map(el => `${el.closest('.item')?.dataset?.id}: ${el.scrollWidth}>${el.clientWidth} "${el.textContent.replace(/\s+/g, ' ').trim().slice(0, 60)}"`));
+    assert.deepEqual(badTtl, [], `titles wider than box at 390px: ${badTtl.join('; ')}`);
     if (found.length) {
       console.log(`MATH_HITS (${found.length}):\n` + found.join('\n'));
       assert.fail(`${found.length} plain/stripped maths text hits found`);
     }
-    return [p, `${pages.length} pages + all bank cards clean`];
+    return [p, `${pages.length} pages + widgets + all bank cards clean`];
   }
 };
 let bad = 0; await Promise.all((only ? [only] : Object.keys(S)).map(async k => { try { const [p, m] = await S[k](); assert.deepEqual(p.errs, []); console.log('PASS', k, m); } catch (e) { bad = 1; console.log('FAIL', k, String(e.stack).slice(0, 900), last?.errs); } })); await b.close(); process.exit(bad);
