@@ -182,7 +182,7 @@ Multiplying a matrix by a one-hot vector selects one slice:
   <text x="363" y="170" text-anchor="middle" fill="#a4c8ea" font-size="15">(k × V weights)</text>
   <text x="350" y="204" text-anchor="middle" fill="#b9c3bb" font-size="15">No bias terms. Full-softmax step updates k(V + 1) weights in Skip-gram.</text>
 </svg>
-<figcaption>Skip-gram forward pass with column vectors. Check each exam question for whether matrices are stored as k × V or V × k.</figcaption>
+<figcaption>Skip-gram forward pass with column vectors. Check each exam question for whether matrices are stored as $k \times V$ or $V \times k$.</figcaption>
 </figure>
 
 Once you have $h$, compute raw scores (**logits**) $z = W_{\text{out}}^T h$ (or $W_{\text{word}} h$ if target vectors are stored as rows), then apply softmax:
@@ -309,7 +309,7 @@ $$\nabla_w L = (\sigma(w^T c) - 1)\,c, \qquad w_{\text{new}} = w - \eta \nabla_w
   <rect x="552" y="196" width="104" height="38" rx="8" fill="#212925" stroke="#a4c8ea" stroke-width="1.5"/>
   <text x="604" y="221" text-anchor="middle" fill="#a4c8ea" font-size="16">fish</text>
 </svg>
-<figcaption>Hierarchical softmax for V = 4 words. The tree stores V − 1 = 3 binary classifiers, while scoring "dog" (highlighted path) runs only log₂(4) = 2 of them.</figcaption>
+<figcaption>Hierarchical softmax for $V = 4$ words. The tree stores $V - 1 = 3$ binary classifiers, while scoring "dog" (highlighted path) runs only $\log_2(4) = 2$ of them.</figcaption>
 </figure>
 
 Keep the two counts distinct:
@@ -356,7 +356,7 @@ For $V = 1{,}000$, the tree stores $999$ binary classifiers total, while scoring
 - **Static embedding**: A learned vector that stays identical for a word type regardless of the surrounding sentence at inference time.
 - **Co-occurrence matrix**: A table counting how often each context word appears inside a fixed window around each target word.
 - **Pointwise Mutual Information (PMI)**: The log ratio comparing a pair's observed co-occurrence probability to the probability expected under independence.
-- **Positive PMI (PPMI)**: Pointwise Mutual Information clipped below zero using max(0, PMI).
+- **Positive PMI (PPMI)**: Pointwise Mutual Information clipped below zero using $\max(0, \operatorname{PMI})$.
 - **Truncated SVD**: A direct rank-$k$ matrix factorization approximating a co-occurrence matrix as $U_k \Sigma_k V_k^T$ with dense factors.
 - **Skip-gram**: A Word2Vec model that takes a center word and predicts surrounding context words as ordered pairs.
 - **CBOW**: Continuous Bag-of-Words, a Word2Vec model that combines surrounding context vectors to predict the missing center word.

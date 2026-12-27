@@ -261,7 +261,7 @@ Three attention sublayers appear across the two halves:
   <path d="M 159 106 L 159 74 L 318 74 L 318 182 L 390 182" fill="none" stroke="#a4c8ea" stroke-width="2" marker-end="url(#arr2a)"/>
   <text x="328" y="132" fill="#a4c8ea" font-size="15" font-weight="600">K, V</text>
 </svg>
-<figcaption>Encoder self-attention sees all source tokens, decoder self-attention blocks future tokens, and cross-attention pulls K and V from the encoder using decoder Q.</figcaption>
+<figcaption>Encoder self-attention sees all source tokens, decoder self-attention blocks future tokens, and cross-attention pulls $K$ and $V$ from the encoder using decoder $Q$.</figcaption>
 </figure>
 
 **Worked example (causal mask, $t = 3$).** Start with scaled scores $S = \begin{bmatrix} 1.0 & 2.0 & 3.0 \\ 0.5 & 1.5 & 2.5 \\ 1.0 & 1.0 & 1.0 \end{bmatrix}$ and add $M = \begin{bmatrix} 0 & -\infty & -\infty \\ 0 & 0 & -\infty \\ 0 & 0 & 0 \end{bmatrix}$. After row-wise softmax, row 1 becomes $[1.0000, 0, 0]$. Row 2 keeps $e^{0.5} \approx 1.6487$ and $e^{1.5} \approx 4.4817$ (sum $\approx 6.1304$), becoming $[0.2689, 0.7311, 0]$. Row 3 sees all three tokens equally: $[0.3333, 0.3333, 0.3333]$. The diagonal sum of $M$ is $0 + 0 + 0 = 0$.

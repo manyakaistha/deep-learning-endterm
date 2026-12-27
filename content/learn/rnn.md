@@ -83,7 +83,7 @@ An RNN fits whenever order matters in input, output, or both: next-word predicti
   <text x="210" y="272" text-anchor="middle" fill="#b9c3bb" font-family="system-ui, -apple-system, sans-serif" font-size="15">t = 1</text>
   <text x="380" y="272" text-anchor="middle" fill="#b9c3bb" font-family="system-ui, -apple-system, sans-serif" font-size="15">t = 2</text>
   <text x="550" y="272" text-anchor="middle" fill="#b9c3bb" font-family="system-ui, -apple-system, sans-serif" font-size="15">t = 3</text>
-</svg><figcaption>Unrolling an RNN for three steps draws three copies of the same cell. Only one set of weights U, W and V exists in memory.</figcaption></figure>
+</svg><figcaption>Unrolling an RNN for three steps draws three copies of the same cell. Only one set of weights $U$, $W$ and $V$ exists in memory.</figcaption></figure>
 
 ### One-hot vectors and counting time steps
 
@@ -286,7 +286,7 @@ A vanilla RNN overwrites its entire hidden state at every step. A **Long Short-T
   <text x="616" y="214" text-anchor="middle" fill="#b9c3bb" font-family="system-ui, -apple-system, sans-serif" font-size="15">tanh</text>
   <text x="521" y="254" text-anchor="middle" fill="#ecefe9" font-family="system-ui, -apple-system, sans-serif" font-size="15">zₜ merges forget and input gates</text>
   <text x="521" y="280" text-anchor="middle" fill="#b9c3bb" font-family="system-ui, -apple-system, sans-serif" font-size="15">6 weight matrices (U, W per block)</text>
-</svg><figcaption>LSTM keeps a separate cell state cₜ updated additively, which lets gradients flow when fₜ is close to 1. GRU merges cell and hidden states into hₜ and replaces the forget and input gates with zₜ.</figcaption></figure>
+</svg><figcaption>LSTM keeps a separate cell state $c_t$ updated additively, which lets gradients flow when $f_t$ is close to $1$. GRU merges cell and hidden states into $h_t$ and replaces the forget and input gates with $z_t$.</figcaption></figure>
 
 In the LSTM update $c_t = f_t \odot c_{t-1} + i_t \odot \tilde{c}_t$, the derivative $\frac{\partial c_t}{\partial c_{t-1}} = f_t$ passes backward cleanly whenever $f_t \approx 1$. In the GRU update $h_t = (1 - z_t) \odot h_{t-1} + z_t \odot \tilde{h}_t$, the single update gate $z_t$ plays both roles ($i_t$ and $1 - f_t$), and the reset gate $r_t$ scales $h_{t-1}$ inside the candidate $\tilde{h}_t$. Gates mainly mitigate **vanishing** gradients; both LSTMs and GRUs still need gradient clipping to prevent exploding gradients.
 

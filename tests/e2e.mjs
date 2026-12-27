@@ -1,4 +1,4 @@
-// node tests/e2e.mjs [local|BASE_URL] [scenario]   scenarios: mock drill paper pages cards ask phone
+// node tests/e2e.mjs [local|BASE_URL] [scenario]   scenarios: mock drill paper pages cards ask phone math
 // Drives the installed Google Chrome. Any console error or failed request fails the run.
 import { chromium } from 'playwright-core'; import assert from 'node:assert/strict'; import fs from 'node:fs';
 import http from 'node:http'; import path from 'node:path';
@@ -39,7 +39,12 @@ const S = {
   async paper() {
     const p = await fresh(); await go(p, 'practice.html'); await p.click('label:has([name=mode][value=paper])'); const n = await p.$$eval('#paper option', x => x.map(e => [e.value, e.textContent])); for (const [v, t] of n) { await p.selectOption('#paper', v); assert.equal(parseFloat(await p.textContent('#pv .score')), parseFloat(t.match(/, ([\d.]+) marks/)[1]), v); }
     await go(p, 'papers.html'); const tot = await p.$$eval('.item', x => x.length); assert.ok(tot > 300); for (const i of [0, 5, 11, 40]) { const d = (await p.$$('.item'))[i]; await d.$eval('summary', s => s.click()); await (await d.waitForSelector('[data-rev]')).click(); await d.waitForSelector('.sol'); }
-    await p.selectOption('[name=topic]', 'cnn'); const c = await p.$$eval('.item', x => x.length); assert.ok(c > 5 && c < tot); await p.fill('[name=find]', 'zzzz'); assert.ok(await p.$('#list .empty')); return [p, `${n.length} papers, ${tot} questions listed`];
+    await p.selectOption('[name=topic]', 'cnn'); const c = await p.$$eval('.item', x => x.length); assert.ok(c > 5 && c < tot);
+    assert.equal(await p.$$eval('.ttl .katex-error', x => x.length), 0, 'title katex-error');
+    const t0 = await p.evaluate(() => performance.now()); await p.selectOption('[name=topic]', ''); const filterMs = await p.evaluate(t => performance.now() - t, t0);
+    assert.ok(await p.$$eval('.ttl .katex', x => x.length) > 50, 'expected KaTeX in titles');
+    await p.fill('[name=find]', 'eta'); const etaCount = await p.$$eval('.item', x => x.length); assert.ok(etaCount > 0, 'search for eta found nothing');
+    await p.fill('[name=find]', 'zzzz'); assert.ok(await p.$('#list .empty')); return [p, `${n.length} papers, ${tot} questions listed, reset filter ${filterMs.toFixed(1)}ms, eta=${etaCount}`];
   },
   async pages(size) {
     const p = await fresh(size), w = size?.width || 1280; await go(p, 'index.html'); const links = [...new Set(await p.$$eval('.side a', a => a.map(x => x.getAttribute('href'))))]; let n = 0;
@@ -61,6 +66,76 @@ const S = {
     const r = await p.evaluate(() => { const m = document.querySelector('main'), bad = []; for (const q of BANK.questions) { const d = document.createElement('div'); d.innerHTML = (q.g ? QCard.shared(q.g) : '') + QCard.html(q, { label: 'Q', reveal: true, answer: null }); m.append(d); if (d.querySelector('.katex-error')) bad.push(q.id + ' maths error'); if (q.alt?.L) for (const [l] of q.o) { const a = q.a.L.includes(l), b = q.alt.L.includes(l), w = d.querySelector(`input[value="${l}"]`).closest('.opt').querySelector('.why').textContent; if (a !== b && !w.startsWith(a ? 'Official key only. ' : 'Our working only. ')) bad.push(q.id + l + ' disputed label'); } for (const w of d.querySelectorAll('.opt.right .why')) if (/^[^.]+\. (Wrong|Incorrect|Right|Correct)\b/.test(w.textContent)) bad.push(q.id + ' contradicts itself: ' + w.textContent.slice(0, 50)); if (d.scrollWidth > d.clientWidth + 1) bad.push(`${q.id} ${q.p} Q${q.n} too wide by ${d.scrollWidth - d.clientWidth}`); if (/undefined|\bNaN\b/.test(d.querySelector('.q-head').innerText)) bad.push(q.id + ' header'); d.remove(); } return [BANK.questions.length, bad]; });
     assert.deepEqual(r[1], []); return [p, `${r[0]} questions with solutions at 390px`];
   },
-  async phone() { const a = await S.mock({ width: 390, height: 844 }); assert.deepEqual(a[0].errs, []); const x = await S.pages({ width: 390, height: 844 }); await go(x[0], 'index.html'); await x[0].click('#menu'); await x[0].click('.side a[href="practice.html"]'); assert.ok(await x[0].$('#pv')); return [x[0], a[1] + '; ' + x[1]]; }
+  async phone() { const a = await S.mock({ width: 390, height: 844 }); assert.deepEqual(a[0].errs, []); const x = await S.pages({ width: 390, height: 844 }); await go(x[0], 'index.html'); await x[0].click('#menu'); await x[0].click('.side a[href="practice.html"]'); assert.ok(await x[0].$('#pv')); return [x[0], a[1] + '; ' + x[1]]; },
+  async math() { /* walk visible text nodes outside KaTeX/code on every page, plus all drawn titles, questions, options, explanations, flags and solutions */
+    const p = await fresh({ width: 1280, height: 850 });
+    const scanFn = () => {
+      const SKIP = '.katex, code, pre, script, style, svg, textarea, option, noscript';
+      const RE = [
+        ['dollar', /\$/],
+        ['cmd', /\\[a-zA-Z]{2,}/],
+        ['sub', /\b[a-zA-Z]+_[a-zA-Z0-9]+\b/],
+        ['sup', /[a-zA-Z0-9)\]]\^[a-zA-Z0-9({-]/],
+        ['greek', /[\u0370-\u03FF]/],
+        ['scripts', /[\u00B2\u00B3\u00B9\u2070-\u209F\u00BC-\u00BE\u2150-\u215E\u221A]/]
+      ];
+      // Tiny justified allow-list (empty: no false positives needed yet).
+      const ALLOW = [];
+      const hits = [], tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = tw.nextNode())) {
+        const el = node.parentElement;
+        if (!el || el.closest(SKIP)) continue;
+        const cs = getComputedStyle(el);
+        if (cs.display === 'none' || cs.visibility === 'hidden' || el.closest('[hidden]')) continue;
+        const t = node.nodeValue;
+        if (!t || !t.trim() || ALLOW.some(a => a.test(t))) continue;
+        const why = [];
+        for (const [k, re] of RE) { const m = t.match(re); if (m) why.push(`${k}:${m[0]}`); }
+        if (why.length) hits.push({ why, tag: el.tagName.toLowerCase() + (el.className ? '.' + String(el.className).trim().replace(/\s+/g, '.') : ''), text: t.trim().slice(0, 120) });
+      }
+      return hits;
+    };
+    const pages = fs.readdirSync('_site').filter(f => f.endsWith('.html')).sort();
+    const found = [];
+    for (const f of pages) {
+      await go(p, f);
+      if (f !== 'papers.html') await p.evaluate(() => document.querySelectorAll('details').forEach(d => d.open = true));
+      for (const h of await p.evaluate(scanFn)) found.push(`[${f}] (${h.why.join(',')}) <${h.tag}> ${h.text}`);
+    }
+    await go(p, 'papers.html');
+    const qHits = await p.evaluate(() => {
+      const m = document.querySelector('main'), out = [];
+      const list = document.getElementById('list'); if (list) list.hidden = true;
+      const SKIP = '.katex, code, pre, script, style, svg, textarea, option, noscript';
+      const RE = [['dollar', /\$/], ['cmd', /\\[a-zA-Z]{2,}/], ['sub', /\b[a-zA-Z]+_[a-zA-Z0-9]+\b/], ['sup', /[a-zA-Z0-9)\]]\^[a-zA-Z0-9({-]/], ['greek', /[\u0370-\u03FF]/], ['scripts', /[\u00B2\u00B3\u00B9\u2070-\u209F\u00BC-\u00BE\u2150-\u215E\u221A]/]];
+      for (const q of BANK.questions) {
+        const d = document.createElement('div');
+        d.innerHTML = (q.g ? QCard.shared(q.g) : '') + QCard.html(q, { label: 'Q', reveal: true, answer: null });
+        m.append(d);
+        const tw = document.createTreeWalker(d, NodeFilter.SHOW_TEXT);
+        let node;
+        while ((node = tw.nextNode())) {
+          const el = node.parentElement; if (!el || el.closest(SKIP)) continue;
+          const t = node.nodeValue; if (!t || !t.trim()) continue;
+          const why = []; for (const [k, re] of RE) { const mm = t.match(re); if (mm) why.push(`${k}:${mm[0]}`); }
+          if (why.length) out.push(`[Q ${q.id} ${q.p} Q${q.n}] (${why.join(',')}) <${el.tagName.toLowerCase()}> ${t.trim().slice(0, 120)}`);
+        }
+        d.remove();
+      }
+      if (list) list.hidden = false;
+      return out;
+    });
+    found.push(...qHits);
+    await p.setViewportSize({ width: 390, height: 844 });
+    await go(p, 'papers.html');
+    const over = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    assert.ok(over <= 1, `papers.html overflows by ${over}px at 390px`);
+    if (found.length) {
+      console.log(`MATH_HITS (${found.length}):\n` + found.join('\n'));
+      assert.fail(`${found.length} plain/stripped maths text hits found`);
+    }
+    return [p, `${pages.length} pages + all bank cards clean`];
+  }
 };
 let bad = 0; await Promise.all((only ? [only] : Object.keys(S)).map(async k => { try { const [p, m] = await S[k](); assert.deepEqual(p.errs, []); console.log('PASS', k, m); } catch (e) { bad = 1; console.log('FAIL', k, String(e.stack).slice(0, 900), last?.errs); } })); await b.close(); process.exit(bad);

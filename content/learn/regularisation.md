@@ -77,7 +77,7 @@ With training error $4\%$ and test error $29\%$ (gap $25\%$), $L_2$ regularisati
 
 {{pyq:6406532135779}}
 
-## L2 regularisation and the weight update
+## $L_2$ regularisation and the weight update
 
 $L_2$ regularisation (weight decay) adds a squared-weight penalty to the data loss $L(w)$:
 
@@ -125,7 +125,7 @@ Never read variance from validation loss alone. Early epochs show high validatio
 
 {{pyq:640653904143}}
 
-## Dropout and the two meanings of p
+## Dropout and the two meanings of $p$
 
 On each training step, dropout independently keeps or zeroes each hidden neuron using a random coin flip. That breaks fragile co-adaptations.
 
@@ -141,7 +141,7 @@ For $n$ units kept with probability $p_{\text{keep}}$ (and dropped with $p_{\tex
 
 Example: $n = 8$ units and $p_{\text{keep}} = 0.6$ ($p_{\text{drop}} = 0.4$) give expected active $8 \times 0.6 = 4.8$, expected dropped $8 \times 0.4 = 3.2$, and $2^8 = 256$ sub-networks. For output $h = 5.0$, expected training value is $0.6 \times 5.0 = 3.0$, so inference multiplies outgoing weights by $0.6$.
 
-:::trap Two meanings of p in dropout
+:::trap Two meanings of $p$ in dropout
 The course and May 2026 Quiz 2 often use $p$ as **keep (retention) probability**. Other papers and phrases like "dropout rate $0.2$" use $p$ as **drop probability**.
 :::
 

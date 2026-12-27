@@ -250,10 +250,10 @@ Check with $r = 0.9$ and $n = 3$: $1 + 0.9 + 0.81 = 2.71$, and $(1 - 0.9^3) / (1
 
 ### Bias correction: watch whether $t$ starts at $0$ or $1$
 
-Unrolling $m_t$ when $E[g_\tau] = E[g]$ gives $(1 - \beta_1)$ times a finite geometric series. The exponent depends on where counting starts:
-- If $t$ starts at **$1$** ($t = 1, 2, \dots$), there are $t$ terms, so $E[m_t] = (1 - \beta_1^t) E[g]$, and:
+Unrolling $m_t$ when $\mathbb{E}[g_\tau] = \mathbb{E}[g]$ gives $(1 - \beta_1)$ times a finite geometric series. The exponent depends on where counting starts:
+- If $t$ starts at **$1$** ($t = 1, 2, \dots$), there are $t$ terms, so $\mathbb{E}[m_t] = (1 - \beta_1^t) \mathbb{E}[g]$, and:
   $$\hat{m}_t = \frac{m_t}{1 - \beta_1^t}, \qquad \hat{v}_t = \frac{v_t}{1 - \beta_2^t}.$$
-- If $t$ starts at **$0$** ($t = 0, 1, \dots$), there are $t + 1$ terms, so $E[m_t] = (1 - \beta_1^{t+1}) E[g]$, and:
+- If $t$ starts at **$0$** ($t = 0, 1, \dots$), there are $t + 1$ terms, so $\mathbb{E}[m_t] = (1 - \beta_1^{t+1}) \mathbb{E}[g]$, and:
   $$\hat{m}_t = \frac{m_t}{1 - \beta_1^{t+1}}, \qquad \hat{v}_t = \frac{v_t}{1 - \beta_2^{t+1}}.$$
 
 **Worked example.** Let $\beta_1 = 0.9$, $\beta_2 = 0.999$, and constant gradient $g = 4$.

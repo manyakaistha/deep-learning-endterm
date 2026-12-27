@@ -56,19 +56,21 @@ ${text || 'No excerpt. Teach the named topic and its prerequisites.'}${(ctx.text
   /* Rendered KaTeX back to its TeX source, so the prompt stays readable. */
   function plain(nodes) {
     const box = document.createElement('div'); for (const n of nodes) box.append(n.cloneNode(true), '\n');
+    box.querySelectorAll('.katex-display').forEach(k => { const t = k.querySelector('annotation')?.textContent; if (t) k.replaceWith('\n$$' + t + '$$\n'); });
     box.querySelectorAll('.katex').forEach(k => { const t = k.querySelector('annotation')?.textContent; if (t) k.replaceWith('$' + t + '$'); });
     box.querySelectorAll('button,input,select,script,style,svg,.widget,.ask-btn').forEach(e => e.remove());
     box.querySelectorAll('p,li,tr,h2,h3,h4,div').forEach(e => e.append('\n')); return box.textContent.replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n').trim();
   }
+  const headingText = el => { if (!el) return ''; const c = el.cloneNode(true); c.querySelectorAll('.katex').forEach(k => { const t = k.querySelector('annotation')?.textContent; if (t) k.replaceWith('$' + t + '$'); }); return c.textContent.replace(/\s+/g, ' ').trim(); };
   window.AskAI = {
     open(c) { ctx = c; edited = false; status.textContent = ''; $('.ask-topic').textContent = c.title; $('#ask-extra').value = ''; $('details').open = false; if (pref) { const r = $(`[name=ask-provider][value=${pref}]`); if (r) r.checked = true; } refresh(); dialog.showModal(); },
     plain
   };
   /* Lesson pages: a button on every section heading, plus one for selected text. */
   const article = document.querySelector('article[data-ask]'); if (!article) return;
-  const page = article.querySelector('h1')?.textContent.trim() || document.title;
+  const page = headingText(article.querySelector('h1')) || document.title;
   article.querySelectorAll('h2').forEach(h => {
-    const title = h.textContent.trim(), b = document.createElement('button'); b.type = 'button'; b.className = 'ask-btn'; b.textContent = 'Ask AI'; b.setAttribute('aria-label', 'Ask AI about ' + title);
+    const title = headingText(h), b = document.createElement('button'); b.type = 'button'; b.className = 'ask-btn'; b.textContent = 'Ask AI'; b.setAttribute('aria-label', 'Ask AI about ' + title);
     const wrap = document.createElement('div'); wrap.className = 'h2row'; h.replaceWith(wrap); wrap.append(h, b);
     b.onclick = () => { const nodes = []; for (let n = wrap.nextElementSibling; n && !n.classList.contains('h2row'); n = n.nextElementSibling) nodes.push(n); AskAI.open({ title: page + ': ' + title, text: plain(nodes) }); };
   });

@@ -128,7 +128,7 @@ Suppose a single line satisfies $w_1 x_1 + w_2 x_2 \ge \theta$ for class $1$ and
 
 One hidden layer with **ReLU** activation ($\operatorname{ReLU}(z) = \max(0, z)$ elementwise) solves XOR with zero bias.
 
-### Multiplying a 2x2 matrix by a vector
+### Multiplying a $2 \times 2$ matrix by a vector
 
 Compute each row's dot product with $\mathbf{x} = [x_1, x_2]^T$: $\begin{bmatrix} a & b \\ c & d \end{bmatrix} \begin{bmatrix} x_1 \\ x_2 \end{bmatrix} = \begin{bmatrix} a x_1 + b x_2 \\ c x_1 + d x_2 \end{bmatrix}$. Apply ReLU to each entry to get $\mathbf{h} = [h_1, h_2]^T$, then compute $\hat{y} = W^{(2)} \mathbf{h}$.
 
