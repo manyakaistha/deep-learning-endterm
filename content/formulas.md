@@ -24,7 +24,7 @@ Here $g_t$ is the gradient at step $t$ and $\eta$ is the learning rate.
 | Nesterov | Same as momentum, but the gradient is taken at $w_t-\beta u_{t-1}$ |
 | AdaGrad | $v_t=v_{t-1}+g_t^2$<br>$w_{t+1}=w_t-\dfrac{\eta}{\sqrt{v_t+\epsilon}}\,g_t$ |
 | RMSProp | $v_t=\beta v_{t-1}+(1-\beta)g_t^2$<br>then the AdaGrad step |
-| Adam | $m_t=\beta_1m_{t-1}+(1-\beta_1)g_t$<br>$v_t=\beta_2v_{t-1}+(1-\beta_2)g_t^2$<br>$\hat m_t=\dfrac{m_t}{1-\beta_1^t}$<br>$\hat v_t=\dfrac{v_t}{1-\beta_2^t}$ |
+| Adam | $m_t=\beta_1m_{t-1}+(1-\beta_1)g_t$<br>$v_t=\beta_2v_{t-1}+(1-\beta_2)g_t^2$<br>$\hat m_t=\dfrac{m_t}{1-\beta_1^t}$<br>$\hat v_t=\dfrac{v_t}{1-\beta_2^t}$<br>$w_{t+1}=w_t-\dfrac{\eta}{\sqrt{\hat v_t+\epsilon}}\,\hat m_t$ |
 
 Updates per epoch are $\lceil N/B\rceil$ for $N$ samples in batches of $B$. On $f=\tfrac{1}{2} a x^2$, plain gradient descent converges only if $\eta<2/a$.
 
